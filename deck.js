@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
     [...s.querySelectorAll('.steps li')].slice(1).forEach(li => li.classList.add('fragment'));
   });
   const ready = () => {
+    // Below 435px reveal.js changes to a scroll view, which breaks a fixed 1280x720 layout on an upright phone.
+    Reveal.configure({ scrollActivationWidth: 0 });
     Reveal.sync();
     window.updateSlides?.();  // Verso's code color script; it can run before this file
   };
