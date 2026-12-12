@@ -1,0 +1,43 @@
+name = "target-analysis"
+defaultTargets = ["Slides"]
+
+[[require]]
+name = "verso-slides"
+git = "https://github.com/leanprover/verso-slides.git"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Deck"
+
+[[lean_lib]]
+name = "Slides"
+needs = ["stockSvg", "scatterSvg"]
+
+[[lean_lib]]
+name = "Style"
+needs = ["baseCss", "themeCss", "deckJs"]
+
+[[input_file]]
+name = "baseCss"
+path = "base.css"
+text = true
+
+[[input_file]]
+name = "themeCss"
+path = "theme.css"
+text = true
+
+[[input_file]]
+name = "deckJs"
+path = "deck.js"
+text = true
+
+[[input_file]]
+name = "stockSvg"
+path = "figures/stock.svg"
+text = true
+
+[[input_file]]
+name = "scatterSvg"
+path = "figures/scatter.svg"
+text = true

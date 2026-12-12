@@ -1,0 +1,106 @@
+/* The look of the original deck: Target red, navy and white, with one job for each color. */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap");
+:root {
+  --ground: #fff; --ink: #1b1b1f; --pad: 36px 56px 24px; --gap: 18px; --lead: 1.32;
+  --red: #cc0000; --navy: #1c3578; --pos: #217a35; --mid: #a85b00; --mute: #6a6c74; --rule: #d9dbe2; --tint: #eef1f8;
+  --code: 24px; --code-ground: #eef1f8;
+  --r-main-font: "Be Vietnam Pro", "Helvetica Neue", sans-serif; --r-heading-font: var(--r-main-font);
+  --r-main-font-size: 24px; --r-main-color: var(--ink); --r-heading-color: var(--red);
+  --r-link-color: inherit; --r-link-color-hover: var(--red);
+}
+.reveal .slides section h2 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--red); }
+.reveal .h { font-weight: 600; } .reveal .h + :is(.pos, .neg, .mid) { margin-left: .1em; }
+.reveal strong { font-weight: 800; }
+.reveal .pos { color: var(--pos); } .reveal .neg { color: var(--red); } .reveal .mid { color: var(--mid); } .reveal :is(.pos, .neg, .mid) { font-weight: 800; }
+.reveal .source { margin-top: auto; font-size: 13px; color: var(--mute); } .reveal .source p { line-height: 1.35; }
+.reveal .source a, .reveal .list a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; overflow-wrap: anywhere; }
+.reveal .banner { padding: 20px 32px; background: var(--navy); color: #fff; font-size: 30px; font-weight: 500; text-align: center; }
+
+/* Cover */
+.reveal .slides section[data-state~="cover"] { --pad: 72px 640px 72px 72px; justify-content: space-between; }
+.reveal section[data-state~="cover"] h2 { font-size: 92px !important; line-height: 1 !important; letter-spacing: -.04em !important; color: var(--ink) !important; text-wrap: wrap !important; }
+.reveal .by { display: flex; align-items: center; gap: 26px; white-space: nowrap; } .reveal .slides section .by img { height: 108px; } .reveal .who strong { font-size: 34px; color: var(--red); }
+.reveal .brand { position: absolute; right: 84px; top: 84px; width: 440px; text-align: center; } .reveal .brand svg { width: 440px; fill: var(--red); overflow: visible; } .reveal .brand .w { fill: #fff; }
+.reveal .brand b { display: block; margin-top: 18px; font: 700 96px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; color: var(--red); }
+
+/* Stock chart */
+.reveal section[data-state~="stock"] h2 { font-size: 36px !important; }
+.reveal .stock { width: 100%; font-size: 19px; fill: var(--mute); } .reveal .grid { stroke: var(--rule); stroke-width: 1; }
+.reveal .stock polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; } .reveal .stock .end { font-size: 24px; font-weight: 800; stroke: none; }
+.reveal .target { stroke: var(--red); } .reveal .walmart { stroke: #7f8cae; } .reveal .costco { stroke: var(--navy); } .reveal .stock polyline.target { stroke-width: 5; }
+.reveal text.target { fill: var(--red); stroke: none; } .reveal text.walmart { fill: #5c6a91; stroke: none; } .reveal text.costco { fill: var(--navy); stroke: none; }
+
+/* Income statement: each bar starts where the one above lets it start */
+.reveal .fall { display: grid; grid-template-columns: repeat(20, 36px) 1fr; grid-auto-rows: 62px; row-gap: 8px; align-items: stretch; }
+.reveal .fall > * { display: grid; place-items: center; } .reveal .fall :is(b, i) { grid-column: var(--a) / var(--b); color: #fff; font-style: normal; font-weight: 800; }
+.reveal .fall .in { background: var(--navy); } .reveal .fall .out { background: var(--red); } .reveal .fall .add { background: #70747f; } .reveal .fall i { color: var(--mute); font-size: 40px; line-height: 1; }
+.reveal .fall span { grid-column: 21; display: block; align-self: center; text-align: right; } .reveal .fall span strong, .reveal .equation strong, .reveal .flows strong, .reveal .asks strong, .reveal .free strong { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.reveal .fall b:nth-of-type(1), .reveal .fall b:nth-of-type(1) + span { grid-row: 1; } .reveal .fall b:nth-of-type(2) { grid-row: 2; } .reveal .fall b:nth-of-type(3), .reveal .fall b:nth-of-type(3) + span { grid-row: 3; } .reveal .fall b:nth-of-type(4) { grid-row: 4; }
+.reveal .fall b:nth-of-type(5), .reveal .fall b:nth-of-type(6), .reveal .fall i:nth-of-type(1), .reveal .fall b:nth-of-type(6) + span { grid-row: 5; } .reveal .fall b:nth-of-type(7), .reveal .fall i:nth-of-type(2) { grid-row: 6; } .reveal .fall b:nth-of-type(n+8), .reveal .fall b:nth-of-type(9) + span { grid-row: 7; }
+.reveal .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .reveal .pair p { padding: 12px; text-align: center; font-size: 28px; font-weight: 800; border: 4px solid var(--red); color: var(--red); } .reveal .pair p + p { border-color: var(--navy); color: var(--navy); }
+
+/* Financial tables */
+.reveal table.sheet { width: 100%; margin: 0; border-collapse: collapse; font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums; }
+.reveal table.sheet :is(th, td) { padding: 0 8px; height: var(--row, 26px); border: 0; text-align: right; font-weight: 400; vertical-align: middle; } .reveal table.sheet th:first-child { text-align: left; white-space: nowrap; }
+.reveal .sheet .group th { font-weight: 800; text-align: center; } .reveal .sheet .group th:nth-last-child(-n+2) { text-align: right; }
+.reveal .sheet .head :is(th, td) { font-weight: 600; background: var(--tint); } .reveal .sheet .head th { border-block: 2px solid var(--navy) !important; }
+.reveal .sheet .total > * { font-weight: 800 !important; border-top: 1px solid var(--ink) !important; } .reveal .sheet .part th { font-weight: 800; color: var(--navy); }
+.reveal .sheet .key > * { font-weight: 800 !important; font-size: 21px; color: var(--red); background: #fbe9e9; height: calc(var(--row, 26px) + 6px) !important; } .reveal .sheet .key th { font-size: 17px; }
+.reveal .slides section[data-state~="numbers"] { --pad: 28px 500px 20px 48px; --gap: 12px; } .reveal .slides section[data-state~="tight"] { --row: 22.5px; } .reveal section[data-state~="tight"] table.sheet { font-size: 15.5px; }
+
+/* The right side of a table slide: conclusion first, then the reasons */
+.reveal .side { position: absolute; right: 0; top: 0; bottom: 0; width: 460px; display: flex; flex-direction: column; gap: 10px; padding: 0 40px 28px 0; box-sizing: border-box; }
+.reveal .verdict { display: flex; flex-direction: column; justify-content: center; gap: 6px; box-sizing: border-box; padding: 28px 32px; background: var(--navy); color: #fff; } .reveal .verdict p:first-child { font-size: 20px; opacity: .8; } .reveal .verdict strong { font-size: 34px; line-height: 1.1; }
+.reveal .side .verdict { width: 460px; min-height: 200px; margin-bottom: 14px; } .reveal .side ul { font-size: 21px; margin-bottom: 10px; } .reveal .side li { margin-bottom: 4px; }
+.reveal .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: auto; } .reveal .facts p { padding-top: 10px; border-top: 4px solid var(--navy); font-size: 18px; } .reveal .facts strong { display: block; font-size: 38px; line-height: 1.1; color: var(--navy); }
+.reveal .stockpile { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; margin-top: auto; font-size: 14px; text-align: center; } .reveal .stockpile span::before { content: ""; order: 1; height: calc(var(--v) / 13902 * 82px); background: #9aa6c4; } .reveal .stockpile span { display: flex; flex-direction: column; } .reveal .stockpile b { font-weight: 600; order: 0; } .reveal .stockpile span:nth-child(4)::before { background: var(--red); }
+.reveal .payout { margin-top: 10px; } .reveal .payout p { font-size: 18px; } .reveal .payout b { display: block; width: calc(var(--v) / 15.2 * 100%); box-sizing: border-box; padding: 6px 14px; margin: 4px 0 14px; background: var(--navy); color: #fff; font-size: 32px; line-height: 1.2; } .reveal .payout .over { background: var(--red); }
+.reveal .slides section[data-state~="equity"] { --row: 30px; } .reveal section[data-state~="equity"] table.sheet { font-size: 19px; } .reveal section[data-state~="equity"] .head th { height: 64px; line-height: 1.1; vertical-align: bottom; padding-bottom: 8px; white-space: normal; } .reveal section[data-state~="equity"] .key th { font-size: 19px; }
+
+/* Assets = Equity + Liabilities */
+.reveal .equation { display: grid; grid-template-columns: 140px 1fr 48px 1fr 48px 1fr; gap: 20px 16px; align-items: center; text-align: center; }
+.reveal .equation p:nth-child(-n+5) { font-size: 34px; font-weight: 800; } .reveal .equation p:nth-child(1) { grid-column: 2; padding: 14px; background: var(--navy); color: #fff; } .reveal .equation p:is(:nth-child(3), :nth-child(5)) { padding: 14px; background: var(--red); color: #fff; } .reveal .equation p:is(:nth-child(2), :nth-child(4)) { font-size: 44px; }
+.reveal .equation p:is(:nth-child(6), :nth-child(10)) { grid-column: 1; text-align: left; font-weight: 800; } .reveal .equation p:nth-child(7) { grid-column: 2; } .reveal .equation p:nth-child(8) { grid-column: 4; } .reveal .equation p:nth-child(9) { grid-column: 6; }
+.reveal .equation p:is(:nth-child(11), :nth-child(12)) { align-self: stretch; display: block; padding: 22px 16px; font-size: 28px; border: 4px solid var(--navy); } .reveal .equation p:nth-child(11) { grid-column: 2; } .reveal .equation p:nth-child(12) { grid-column: 4 / 7; border-color: var(--red); padding-top: 40px; }
+.reveal .ratios { margin-top: 14px; padding-top: 20px; border-top: 2px solid var(--rule); } .reveal .ratios > p { margin-bottom: 14px; } .reveal .ratios .h { font-weight: 800; } .reveal .ratios .column { gap: 4px; }
+
+/* Cash flows */
+.reveal .flows { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 14px 0; align-items: stretch; margin-right: 360px; } .reveal .flows p { display: block; padding: 18px 20px; } .reveal .flows p:nth-child(-n+2) { padding: 0 20px; font-weight: 800; } .reveal .flows p:first-child { grid-column: 2; }
+.reveal .flows p:nth-child(3n) { padding-left: 0; font-size: 30px; } .reveal .flows p:nth-child(3n) strong { text-decoration: none; } .reveal .flows p:nth-child(3n+4) { background: #fbe9e9; border-left: 8px solid var(--red); } .reveal .flows p:nth-child(3n+5) { background: var(--tint); border-left: 8px solid var(--navy); }
+.reveal .free { position: absolute; right: 56px; top: 98px; width: 316px; height: 402px; box-sizing: border-box; padding: 28px; border: 4px solid var(--navy); } .reveal .free p:first-child { font-weight: 800; font-size: 28px; padding-bottom: 14px; border-bottom: 2px solid var(--navy); margin-bottom: 40px; } .reveal .free p + p { font-size: 38px; line-height: 1.25; }
+/* Stockholder questions */
+.reveal .asks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 130px; row-gap: 18px; } .reveal .asks p:nth-child(-n+2) { font-weight: 800; } .reveal .asks p:nth-child(n+3) { position: relative; display: grid; align-content: center; display: block; min-height: 64px; padding: 24px 26px; font-size: 27px; border: 4px solid var(--red); } .reveal .asks p:nth-child(2n+4) { border-color: var(--navy); }
+.reveal .asks p:nth-child(2n+3)::after { content: "→"; position: absolute; left: calc(100% + 44px); top: 50%; translate: 0 -50%; font-size: 44px; line-height: 1; color: var(--mute); } .reveal .asks strong { font-weight: 800; }
+
+/* DuPont */
+.reveal .chain { display: grid; grid-template-columns: 130px 1fr 28px 1fr 28px 1fr 28px 1fr 28px 1fr 28px 1fr; row-gap: 8px; align-items: stretch; text-align: center; font-size: 28px; } .reveal .chain > * { display: grid; place-items: center; min-height: 58px; font-style: normal; } .reveal .chain span { place-items: center start; font-weight: 800; }
+.reveal .chain b { background: var(--navy); color: #fff; font-size: 22px; } .reveal .chain b.g { background: #70747f; } .reveal .chain em { background: var(--tint); } .reveal .chain i { color: var(--mute); }
+.reveal .below { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 10px; } .reveal .plot p { font-size: 18px; font-weight: 600; } .reveal .plot svg { height: 264px; width: 100%; } .reveal .scatter { font-size: 19px; fill: var(--mute); } .reveal .scatter .name { font-size: 23px; font-weight: 800; } .reveal .scatter .trend { stroke: var(--mute); stroke-width: 2.5; } .reveal circle.target { fill: var(--red); } .reveal circle.walmart { fill: #7f8cae; } .reveal circle.costco { fill: var(--navy); }
+.reveal .below .verdict p + p { font-size: 26px; }
+
+/* Proposals */
+.reveal .plans { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 24px; height: 520px; } .reveal .plan { display: flex; flex-direction: column; gap: 14px; text-align: center; } .reveal .slides .plan > p:first-child { flex: 0 0 92px; display: grid; place-items: center; padding: 0 14px; background: var(--red); color: #fff !important; font-size: 26px; } .reveal .plan .h { font-weight: 800; }
+.reveal .plan > p, .reveal .ways p { flex: 1; display: block; padding: 60px 18px 18px; background: var(--navy); color: #fff; font-size: 28px; } .reveal .ways { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .reveal .plan p:has(.goal) { flex: 0 0 auto; padding: 18px; background: var(--pos); font-size: 34px; font-weight: 800; }
+.reveal .refs { } .reveal .list { columns: 2; column-gap: 48px; font-size: 18px; } .reveal .list p { break-inside: avoid; margin-bottom: 20px !important; line-height: 1.4; }
+
+/* Motion: the rings land on the cover, and the stock lines run from 2020 to 2025. */
+html:not(.reveal-print) .reveal section.present .brand circle { transform-origin: 100px 100px; animation: land .55s cubic-bezier(.2, 1.4, .4, 1) both; } html:not(.reveal-print) .reveal section.present .brand circle:nth-child(2) { animation-delay: .1s; } html:not(.reveal-print) .reveal section.present .brand circle:nth-child(3) { animation-delay: .2s; }
+.reveal .stock polyline { stroke-dasharray: 1; } html:not(.reveal-print) .reveal section.present .stock polyline { animation: run .95s ease-in-out both; } html:not(.reveal-print) .reveal section.present .stock .end { animation: show .25s .85s both; }
+html.reveal-print .reveal .stock polyline { stroke-dasharray: none; }
+@keyframes land { from { transform: scale(0); } } @keyframes run { from { stroke-dashoffset: 1; } } @keyframes show { from { opacity: 0; } }
+
+/* Fit */
+.reveal .slides section[data-state~="numbers"] { --pad: 28px 484px 20px 44px; }
+.reveal section[data-state~="numbers"] table.sheet :is(th, td) { padding: 0 5px; } .reveal section[data-state~="numbers"] table.sheet th:first-child { padding-left: 6px; }
+.reveal section[data-state~="tight"] table.sheet { font-size: 15px; } .reveal section[data-state~="tight"] .sheet .key > * { font-size: 19px; } .reveal section[data-state~="tight"] .sheet .key th { font-size: 15px; }
+.reveal .side { width: 452px; padding: 0 36px 24px 0; } .reveal .side .verdict { width: 452px; min-height: 176px; padding: 22px 30px; margin-bottom: 10px; } .reveal .side ul { margin-bottom: 6px; }
+.reveal .facts p { display: flex; flex-direction: column; justify-content: space-between; }
+.reveal .stockpile { flex: 0 0 auto; } .reveal .stockpile span::before { height: calc(var(--v) / 13902 * 56px); }
+.reveal .slides section[data-state~="equity"] { --row: 27.5px; --gap: 12px; } .reveal section[data-state~="equity"] table.sheet { font-size: 18px; } .reveal section[data-state~="equity"] .sheet .key th { font-size: 18px; }
+.reveal .slides section[data-state~="dupont"] { --gap: 14px; } .reveal .chain > * { min-height: 52px; } .reveal .plot svg { height: 232px; } .reveal .below { margin-top: 6px; }
+.reveal .slides section .ratios > p { margin-bottom: 14px; color: var(--navy); font-size: 28px; }
+.reveal .banner { font-size: 27px; padding-inline: 20px; }
+.reveal svg { overflow: visible; } .reveal .stock .end { font-size: 22px; }
+/* Summary: the three problems are visible at once, and each click shows the answer to one problem. */
+.reveal .slides section .plan.fragment { opacity: 1; visibility: inherit; } .reveal .plan > * { transition: opacity .3s; }
+html:not(.reveal-print) .reveal .plan.fragment:not(.visible) > *:not(:first-child) { opacity: 0; }
